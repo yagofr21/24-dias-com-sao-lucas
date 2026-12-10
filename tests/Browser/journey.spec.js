@@ -9,8 +9,9 @@ test('public journey, gospel reading, copy fallback and local preferences', asyn
     await expect(page.locator('[data-reading-day]')).toHaveCount(24);
     await expect(page.getByText(/Conteúdo futuro confidencial/)).toHaveCount(0);
 
+    const availableCount = await page.locator('[data-reading-day][data-available="true"]').count();
     await page.getByRole('button', { name: 'Disponíveis', exact: true }).click();
-    await expect(page.locator('[data-reading-day]:visible')).toHaveCount(1);
+    await expect(page.locator('[data-reading-day]:visible')).toHaveCount(availableCount);
     await expect(page.locator('[data-reading-day="9"]')).toBeVisible();
     await expect(page.locator('[data-filter-empty]')).toBeHidden();
 
@@ -65,12 +66,19 @@ test('public journey, gospel reading, copy fallback and local preferences', asyn
 for (const width of [320, 390, 1440]) {
     test(`responsive pages and accessibility at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
-        for (const path of ['/', '/meditacoes', '/meditacoes/lucas-9', '/o-evangelho', '/evangelho/lucas-9', '/sobre-a-caminhada']) {
+        for (const path of ['/', '/meditacoes', '/meditacoes/lucas-9', '/meditacoes/lucas-10', '/o-evangelho', '/evangelho/lucas-9', '/sobre-a-caminhada']) {
             await page.goto(path);
             await page.evaluate(() => document.fonts.ready);
             expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
             const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
             expect(scan.violations.map(v => `${v.id}: ${v.description}`)).toEqual([]);
+        }
+        await page.goto('/meditacoes/lucas-10');
+        await expect(page.locator('h1')).toHaveCount(1);
+        await expect(page.locator('.meditation-content')).toContainText('Nossa Senhora, Mãe da Caridade, rogai por nós!');
+        await expect(page.locator('.meditation-content')).not.toContainText('Meditação inédita, elaborada');
+        if (width === 320) {
+            expect((await page.locator('.reading-header h1').boundingBox()).height).toBeLessThan(350);
         }
         await page.goto('/');
         await page.screenshot({ path: `work/screenshots/home-${width}.png`, fullPage: true });

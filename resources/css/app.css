@@ -117,6 +117,7 @@ cite { font-style:normal; font-family:'Source Sans 3',sans-serif; font-size:.9re
 .reading-breadcrumb { padding-block:32px; display:flex; gap:14px; font-size:.9rem; color:var(--muted); }
 .meditation { padding-block:16px 72px; }
 .reading-header { margin-bottom:28px; }
+.reading-header h1 { text-wrap:balance; overflow-wrap:break-word; }
 .reading-tools { display:flex; flex-wrap:wrap; gap:8px; font-family:'Source Sans 3',sans-serif; font-size:16px; margin-bottom:32px; }
 .bible-invitation { border-block:1px solid var(--line); padding-block:20px; margin:32px 0; font-size:18px; }
 .bible-invitation p { margin:0 0 6px; }.bible-invitation a { color:var(--wine); }
@@ -124,12 +125,13 @@ cite { font-style:normal; font-family:'Source Sans 3',sans-serif; font-size:.9re
 .gospel-panel,.meditation-panel { margin-top:40px; }
 .gospel-content p { white-space:pre-line; }
 .gospel-panel summary { padding-block:12px; cursor:pointer; color:var(--wine); }
-.gospel-panel h2,.meditation-panel h2 { margin-top:0; }
+.gospel-panel > h2,.meditation-panel > h2 { margin-top:0; }
 .gospel-panel { padding:28px 24px; background:var(--surface); border:1px solid var(--line); }
 .pending-panel { border:1px solid #d8c9a8; background:#f4eee2; padding:18px 20px; }
 .pending-panel p:last-child { margin-bottom:0; }
 .gospel-content p { margin-bottom:1em; }
 .central-verse { font-size:1.4em; margin:32px 0; color:var(--wine); }
+@media(max-width:760px) { .reader .reading-header h1 { font-size:clamp(1.35rem,6.8vw,2rem); line-height:1.3; } }
 .central-verse p { line-height:1.5; margin-bottom:12px; }
 .reading-end { border-top:1px solid var(--line); margin-top:48px; padding-top:32px; font-family:'Source Sans 3',sans-serif; font-size:18px; }
 .share-tools { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }

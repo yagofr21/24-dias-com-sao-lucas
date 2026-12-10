@@ -20,6 +20,15 @@ $published = [
         'published_at' => '2026-12-09T09:00:00+00:00',
         'updated_at' => '2026-12-09T12:00:00+00:00',
     ],
+    10 => [
+        'title' => 'Estamos tão ocupados com as coisas de Deus que esquecemos de amar aqueles que Deus coloca em nosso caminho?',
+        'excerpt' => 'O bom samaritano e a escuta de Maria nos convidam a unir oração e serviço, reconhecendo Cristo em quem precisa da nossa presença e caridade.',
+        'central_verse' => 'Pois vai e faze tu o mesmo.',
+        'central_verse_reference' => 'Lucas 10,37',
+        'status' => 'published',
+        'published_at' => '2026-12-10T09:00:00+00:00',
+        'updated_at' => '2026-12-10T11:18:12+00:00',
+    ],
 ];
 
 return array_map(function (int $day) use ($published): array {
