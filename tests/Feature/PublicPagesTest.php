@@ -10,7 +10,9 @@ beforeEach(function () {
 });
 
 it('serves the editorial pages without a database', function () {
-    $this->get('/')->assertOk()->assertSee('24 Dias com São Lucas')->assertSee('aguarda publicação');
+    $this->get('/')->assertOk()
+        ->assertSee('24 Dias com São Lucas')
+        ->assertSee('Até onde estamos dispostos a seguir Jesus?');
     $this->get('/meditacoes')->assertOk()->assertSee('Os 24 dias');
     $this->get('/o-evangelho')->assertOk()->assertSee('Evangelho segundo São Lucas')->assertSee('Teófilo');
     $this->get('/sobre-a-caminhada')->assertOk();
@@ -30,15 +32,38 @@ it('lists all 24 days and links each one to its gospel chapter', function () {
     $response->assertDontSee('/admin', false);
 });
 
-it('has no public meditation until an original text is added to the static content', function () {
+it('publishes only the reviewed meditation for day 9', function () {
     $repository = app(ContentRepository::class);
 
     expect($repository->readings())->toHaveCount(24);
-    expect($repository->publicReadings())->toBe([]);
+    expect($repository->publicReadings())->toHaveCount(1);
 
+    $reading = $repository->reading('lucas-9');
+
+    expect($reading)->not->toBeNull();
+    expect($reading->title)->toBe('Até onde estamos dispostos a seguir Jesus?');
+    expect($reading->central_verse_reference)->toBe('Lucas 9,23');
+
+    $this->get('/meditacoes/lucas-9')->assertOk()
+        ->assertSee('Até onde estamos dispostos a seguir Jesus?')
+        ->assertSee('renuncie a si mesmo')
+        ->assertSee('Tomar a cruz diariamente')
+        ->assertSee('Catecismo da Igreja Católica');
+
+    $this->get('/meditacoes/lucas-10')->assertNotFound();
+    $this->get('/sitemap.xml')->assertOk()
+        ->assertSee('/meditacoes/lucas-9')
+        ->assertDontSee('/meditacoes/lucas-10')
+        ->assertDontSee('/admin');
+});
+
+it('releases day 9 exactly at six in Sao Paulo', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-09 08:59:59', 'UTC'));
     $this->get('/meditacoes/lucas-9')->assertNotFound();
-    $this->get('/meditacoes/lucas-24')->assertNotFound();
-    $this->get('/sitemap.xml')->assertOk()->assertDontSee('/meditacoes/lucas-')->assertDontSee('/admin');
+
+    $this->travelTo(CarbonImmutable::parse('2026-12-09 09:00:00', 'UTC'));
+    $this->get('/meditacoes/lucas-9')->assertOk()
+        ->assertSee('Até onde estamos dispostos a seguir Jesus?');
 });
 
 it('shows the gospel chapter even when its meditation is not public', function () {

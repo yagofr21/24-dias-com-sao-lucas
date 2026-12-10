@@ -10,13 +10,19 @@ test('public journey, gospel reading, copy fallback and local preferences', asyn
     await expect(page.getByText(/Conteúdo futuro confidencial/)).toHaveCount(0);
 
     await page.getByRole('button', { name: 'Disponíveis', exact: true }).click();
-    await expect(page.locator('[data-reading-day]:visible')).toHaveCount(0);
-    await expect(page.locator('[data-filter-empty]')).toBeVisible();
+    await expect(page.locator('[data-reading-day]:visible')).toHaveCount(1);
+    await expect(page.locator('[data-reading-day="9"]')).toBeVisible();
+    await expect(page.locator('[data-filter-empty]')).toBeHidden();
 
     await page.getByRole('button', { name: 'Todos', exact: true }).click();
     await expect(page.locator('[data-reading-day]:visible')).toHaveCount(24);
 
-    await page.locator('a[href$="/evangelho/lucas-9"]').first().click();
+    await page.goto('/meditacoes/lucas-9');
+    await expect(page.locator('h1')).toHaveText('Até onde estamos dispostos a seguir Jesus?');
+    await expect(page.locator('.meditation-content')).toContainText('Tomar a cruz diariamente');
+    await expect(page.locator('.central-verse')).toContainText('renuncie a si mesmo');
+
+    await page.goto('/evangelho/lucas-9');
     await expect(page).toHaveURL(/\/evangelho\/lucas-9$/);
     await expect(page.locator('h1')).toHaveText('Lucas 9');
     await expect(page.locator('.gospel-content')).toContainText('Tendo porém Jesus convocado os doze apóstolos');
@@ -59,7 +65,7 @@ test('public journey, gospel reading, copy fallback and local preferences', asyn
 for (const width of [320, 390, 1440]) {
     test(`responsive pages and accessibility at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
-        for (const path of ['/', '/meditacoes', '/o-evangelho', '/evangelho/lucas-9', '/sobre-a-caminhada']) {
+        for (const path of ['/', '/meditacoes', '/meditacoes/lucas-9', '/o-evangelho', '/evangelho/lucas-9', '/sobre-a-caminhada']) {
             await page.goto(path);
             await page.evaluate(() => document.fonts.ready);
             expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();

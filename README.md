@@ -24,17 +24,19 @@ Em Linux/macOS, copie `.env.example` para `.env` e execute os mesmos comandos Do
 
 | Conteúdo | Arquivo |
 |---|---|
-| Calendário, títulos, referências e meditações dos 24 dias | `resources/content/readings.php` |
+| Calendário, títulos, metadados e disponibilidade dos 24 dias | `resources/content/readings.php` |
+| Texto de cada meditação publicada | `resources/content/meditations/lucas-{dia}.md` |
 | Texto integral de Lucas (Figueiredo) | `resources/content/figueiredo-lucas.json` |
 | Metadados das páginas institucionais | `resources/content/pages.php` |
 | Textos de início, O Evangelho e Sobre a caminhada | `resources/content/pages/*.md` |
 
 Cada dia nasce como `draft`, sem meditação inventada. Para publicar um texto original revisado:
 
-1. Preencha `title`, `excerpt`, `central_verse`, `central_verse_reference` e `content_markdown` no dia correspondente em `resources/content/readings.php`.
-2. Defina `status` como `published` (imediato) ou `scheduled` (a partir de `published_at`).
-3. Informe `published_at` em UTC. O horário editorial é 06h00 de `America/Sao_Paulo`.
-4. Atualize `updated_at` e faça commit/deploy.
+1. Crie `resources/content/meditations/lucas-{dia}.md` com o texto em Markdown.
+2. Acrescente os metadados do dia em `$published` no início de `resources/content/readings.php`.
+3. Defina `status` como `published` (imediato) ou `scheduled` (a partir de `published_at`).
+4. Informe `published_at` em UTC. O horário editorial é 06h00 de `America/Sao_Paulo`.
+5. Atualize `updated_at` e faça commit/deploy.
 
 A disponibilidade é calculada em `App\Content\ReadingDay::isPubliclyAvailable()`: rascunhos e datas futuras nunca chegam ao HTML, às URLs diretas, à navegação, ao sitemap ou aos metadados. O calendário dos 24 dias é sempre exibido, mas dias sem meditação publicada apontam para o capítulo do Evangelho.
 

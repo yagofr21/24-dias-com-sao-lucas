@@ -60,9 +60,10 @@ O site já publica:
 
 - a home, a lista dos 24 dias, `/evangelho` e `/o-evangelho`, `/sobre-a-caminhada`, `/sitemap.xml` e `/robots.txt`;
 - os 24 capítulos de Lucas na tradução de Figueiredo, com créditos;
-- os 24 dias do calendário, apontando para o capítulo do Evangelho quando ainda não há meditação publicada.
+- o calendário dos 24 dias, apontando para o capítulo do Evangelho quando ainda não há meditação publicada;
+- a meditação revisada do dia 9, em `/meditacoes/lucas-9`.
 
-As 24 meditações originais **não** estão incluídas. Para publicar uma meditação, edite `resources/content/readings.php`, preencha o texto e o status do dia e faça um novo commit/deploy. Não há edição pelo navegador.
+As demais meditações originais **não** estão incluídas. Para publicar uma meditação, crie `resources/content/meditations/lucas-{dia}.md`, acrescente os metadados do dia em `$published` no início de `resources/content/readings.php` e faça um novo commit/deploy. Não há edição pelo navegador.
 
 ## Verificação após o deploy
 

@@ -1,8 +1,8 @@
 # Verificações da aplicação — 09/12/2026
 
 - PHP 8.5, Laravel 13 e Blade executados em Docker. O projeto não usa banco de dados, Livewire, autenticação, painel, uploads ou seeders.
-- Suíte PHP da aplicação estática: **10 testes, 260 asserções**, passando sem banco de dados. Os testes cobrem rotas públicas, calendário, disponibilidade, corpus bíblico, sanitização de Markdown, metadados e ausência de `/admin`.
-- Suíte Chromium/Playwright: **5 testes, 37,6 s**, cobrindo jornada, filtros, leitura do Evangelho, preferências locais, cópia, impressão, armazenamento indisponível, skip link e telas 320/390/1440 px. Relatório em `work/browser-report`.
+- Suíte PHP da aplicação estática: **11 testes, 271 asserções**, passando sem banco de dados. Os testes cobrem rotas públicas, calendário, disponibilidade, corpus bíblico, sanitização de Markdown, metadados, publicação do dia 9 e ausência de `/admin`.
+- Suíte Chromium/Playwright: **5 testes, 52,0 s**, cobrindo jornada, filtros, leitura do Evangelho, meditação publicada, preferências locais, cópia, impressão, armazenamento indisponível, skip link e telas 320/390/1440 px. Relatório em `work/browser-report`.
 - axe-core executado nas páginas públicas em 320, 390 e 1440 px; nenhuma violação WCAG 2.2 AA detectada nas varreduras automatizadas. Testes automatizados não representam certificação WCAG.
 - Build Vite, imagem Docker, Composer validate, Pint (32 arquivos) e auditorias de dependências executados. `composer audit` e `npm audit` sem avisos conhecidos.
 - Pint aprovado em 32 arquivos após a remoção do painel e da camada de banco.
@@ -17,4 +17,4 @@ O Chromium abriu os 24 capítulos com HTTP 200 e conferiu os 1.151 versículos e
 
 ## Limitações reais
 
-A edição Pastoral da PAULUS ainda depende de autorização; o texto disponível é Figueiredo, claramente identificado. As meditações originais não foram fornecidas e permanecem como rascunhos; nenhum texto foi inventado. Publicar uma meditação exige editar `resources/content/readings.php` e fazer novo deploy. Não houve deploy externo no Laravel Cloud nem prévia WhatsApp em domínio público. As capturas são de ambiente local e não substituem teste em produção.
+A edição Pastoral da PAULUS ainda depende de autorização; o texto disponível é Figueiredo, claramente identificado. A meditação do dia 9 foi fornecida e publicada; as demais permanecem como rascunhos, sem texto inventado. Publicar uma nova meditação exige criar o arquivo em `resources/content/meditations/`, acrescentar os metadados em `resources/content/readings.php` e fazer novo deploy. Não houve deploy externo no Laravel Cloud nem prévia WhatsApp em domínio público. As capturas são de ambiente local e não substituem teste em produção.
