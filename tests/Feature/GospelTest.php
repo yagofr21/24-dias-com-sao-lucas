@@ -24,9 +24,11 @@ it('renders the credited chapter and never mixes the meditation into the gospel 
     $this->get('/evangelho/lucas-1')->assertOk()
         ->assertSee('Pois que foram')
         ->assertSee('Figueiredo')
-        ->assertSee('Domínio público');
+        ->assertSee('Domínio público')
+        ->assertDontSee('Você já parou para pensar quantas vezes rezamos');
 
-    $this->get('/meditacoes/lucas-1')->assertNotFound();
+    $this->get('/meditacoes/lucas-1')->assertOk()
+        ->assertSee('Você já parou para pensar quantas vezes rezamos');
 });
 
 it('keeps the corpus local and independent from a database', function () {

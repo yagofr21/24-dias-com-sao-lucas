@@ -32,11 +32,11 @@ it('lists all 24 days and links each one to its gospel chapter', function () {
     $response->assertDontSee('/admin', false);
 });
 
-it('publishes only the reviewed meditation for day 9', function () {
+it('publishes reviewed meditations through the current reading date', function () {
     $repository = app(ContentRepository::class);
 
     expect($repository->readings())->toHaveCount(24);
-    expect($repository->publicReadings())->toHaveCount(1);
+    expect($repository->publicReadings())->toHaveCount(9);
 
     $reading = $repository->reading('lucas-9');
 
@@ -55,6 +55,27 @@ it('publishes only the reviewed meditation for day 9', function () {
         ->assertSee('/meditacoes/lucas-9')
         ->assertDontSee('/meditacoes/lucas-10')
         ->assertDontSee('/admin');
+});
+
+it('serves all imported meditations with their complete prayer and without chat boilerplate', function () {
+    foreach (range(1, 8) as $day) {
+        $reading = app(ContentRepository::class)->reading('lucas-'.$day);
+
+        expect($reading)->not->toBeNull();
+        expect($reading->content_markdown)->toContain('Oração final', 'Amém.', 'Referências');
+        expect($reading->content_markdown)->not->toContain('Meditação inédita,', 'textos originais', 'Agendamento atualizado', 'Amanhã — Dia');
+
+        $response = $this->get('/meditacoes/lucas-'.$day)->assertOk()
+            ->assertSee($reading->title)
+            ->assertSee('Oração final')
+            ->assertSee('Amém.');
+
+        expect(substr_count($response->getContent(), '<h1'))->toBe(1);
+        $this->get('/sitemap.xml')->assertSee('/meditacoes/lucas-'.$day);
+    }
+
+    $this->get('/meditacoes/lucas-2')->assertSee('O que a Igreja nos ensina?')->assertSee('Que Jesus encontre em nós a morada');
+    $this->get('/meditacoes/lucas-3')->assertSee('nos parágrafos 1427–1433')->assertSee('Oração final');
 });
 
 it('releases day 9 exactly at six in Sao Paulo', function () {

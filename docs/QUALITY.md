@@ -17,4 +17,10 @@ O Chromium abriu os 24 capítulos com HTTP 200 e conferiu os 1.151 versículos e
 
 ## Limitações reais
 
-A edição Pastoral da PAULUS ainda depende de autorização; o texto disponível é Figueiredo, claramente identificado. A meditação do dia 9 foi fornecida e publicada; as demais permanecem como rascunhos, sem texto inventado. Publicar uma nova meditação exige criar o arquivo em `resources/content/meditations/`, acrescentar os metadados em `resources/content/readings.php` e fazer novo deploy. Não houve deploy externo no Laravel Cloud nem prévia WhatsApp em domínio público. As capturas são de ambiente local e não substituem teste em produção.
+A edição Pastoral da PAULUS ainda depende de autorização; o texto disponível é Figueiredo, claramente identificado. As meditações dos dias 1 a 10 foram fornecidas pelo usuário; os dias 11 a 24 permanecem em rascunho. Publicar uma nova meditação exige criar o arquivo em `resources/content/meditations/`, acrescentar os metadados em `resources/content/readings.php` e fazer novo deploy. O usuário informou que a aplicação está publicada no Laravel Cloud. O envio ao GitHub não comprova a conclusão de cada deploy; as capturas locais e os testes não substituem a verificação no domínio público.
+
+## Importação das meditações — 10/12/2026
+
+Os dias 1 a 8 foram recuperados integralmente do [chat compartilhado fornecido pelo usuário](https://chatgpt.com/share/6b1a8ba7-fba8-83e9-85d5-432b13a7e35b). As duas respostas de cada um dos dias 2 e 3 foram reunidas, preservando meditação, propósito, oração e referências. Foram retirados o cabeçalho já exibido pela página, mensagens sobre agendamento, a prévia do dia seguinte e o parágrafo de bastidores que o usuário pediu para omitir. Os textos existentes dos dias 9 e 10 foram preservados. Os versículos dos metadados usam o corpus local de Figueiredo; o corpo das meditações mantém o texto fornecido.
+
+Validação desta importação em Docker: 12 testes PHP e 365 asserções aprovados; Pint em 32 arquivos e build Vite aprovados. As oito meditações foram abertas em 320, 390 e 1440 px (24 verificações), sem rolagem horizontal nem título duplicado. Foram confirmados oração completa, ausência de notas de bastidores e filtro com dez meditações disponíveis. Oito varreduras axe-core em 390 px não detectaram violações nas regras WCAG 2/2.1/2.2 A e AA selecionadas.
