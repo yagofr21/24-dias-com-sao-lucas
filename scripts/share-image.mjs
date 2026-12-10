@@ -1,0 +1,12 @@
+import { chromium } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+const base = process.env.BASE_URL || 'http://lucas-web:8000';
+const manifest = JSON.parse(readFileSync('public/build/manifest.json', 'utf8'));
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+await page.goto(base);
+await page.setContent(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="${base}/build/${manifest['resources/css/app.css'].file}"><style>body{margin:0;background:#f8f5ed;display:grid;grid-template-columns:730px 470px;width:1200px;height:630px}.copy{padding:80px 64px}h1{font-family:'Libre Baskerville',serif;color:#602f38;font-size:68px;line-height:1.16;margin:12px 0 28px}p{font-family:'Source Serif 4',serif;font-size:28px;line-height:1.5;color:#292620}small{font-family:'Source Sans 3',sans-serif;font-size:22px;color:#665e52}img{width:470px;height:630px;object-fit:cover;object-position:50% 30%}</style></head><body><div class="copy"><h1>24 Dias<br>com São Lucas</h1><p>Uma caminhada<br>ao encontro de Cristo.</p><small>24 capítulos. 24 dias. Uma caminhada de fé.</small></div><img src="${base}/images/saint-luke.jpg" alt="São Lucas Evangelista"></body></html>`);
+await page.evaluate(() => document.fonts.ready);
+await page.locator('img').evaluate(image => image.decode());
+await page.screenshot({ path: 'public/images/share.png' });
+await browser.close();

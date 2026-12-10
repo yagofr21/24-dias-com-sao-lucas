@@ -1,0 +1,80 @@
+name: lucas24
+x-tools: &tools
+  image: lucas-tools:php85
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  working_dir: /app
+  volumes:
+    - .:/app
+    - lucas-vendor:/app/vendor
+    - composer-cache:/tmp/composer-cache
+  environment:
+    COMPOSER_CACHE_DIR: /tmp/composer-cache
+services:
+  app:
+    <<: *tools
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    ports:
+      - '127.0.0.1:8000:8000'
+    networks:
+      default:
+        aliases: [lucas-web]
+    depends_on:
+      db:
+        condition: service_healthy
+  tools:
+    <<: *tools
+    profiles: [tools]
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-lucas}
+      POSTGRES_USER: ${DB_USERNAME:-lucas}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD no .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  browser:
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npx playwright test
+    profiles: [browser]
+    depends_on:
+      browser-app:
+        condition: service_healthy
+    environment:
+      BASE_URL: http://browser-app:8000
+  browser-app:
+    <<: *tools
+    command: sh -c "printf 'APP_ENV=testing\nAPP_DEBUG=true\nAPP_KEY=%s\nAPP_URL=http://browser-app:8000\nDB_CONNECTION=pgsql\nDB_HOST=db\nDB_PORT=5432\nDB_DATABASE=lucas_browser\nDB_USERNAME=%s\nDB_PASSWORD=%s\nCACHE_STORE=database\nSESSION_DRIVER=database\nQUEUE_CONNECTION=sync\nFILESYSTEM_DISK=local\nLIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK=local\nSESSION_SECURE_COOKIE=false\n' \"$$APP_KEY\" \"$$DB_USERNAME\" \"$$DB_PASSWORD\" > .env.testing && php tests/Browser/seed.php && exec php artisan serve --host=0.0.0.0 --port=8000 --env=testing"
+    profiles: [browser]
+    environment:
+      APP_ENV: testing
+      APP_KEY: ${APP_KEY}
+      APP_URL: http://browser-app:8000
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: lucas_browser
+      DB_USERNAME: ${DB_USERNAME:-lucas}
+      DB_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD no .env}
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, 'http://localhost:8000/up']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  lucas-vendor:
+    name: lucas24-vendor
+  postgres-data:
+  composer-cache:
