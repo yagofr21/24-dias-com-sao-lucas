@@ -41,4 +41,4 @@ Reserve um tempo de silêncio, leia o capítulo, acompanhe a meditação e trans
 - [Catecismo da Igreja Católica — Santa Sé](https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html): §§ 101–104, a Palavra de Deus; § 2716, oração e escuta.
 - [Papa Francisco, audiência de 10 de agosto de 2016 — a compaixão de Jesus em Lc 7,11–17](https://press.vatican.va/content/francesco/pt/audiences/2016/documents/papa-francesco_20160810_udienza-generale.html).
 
-Texto introdutório editorial da iniciativa. As meditações diárias são inseridas e revisadas pelo administrador.
+Texto introdutório editorial da iniciativa. As meditações diárias são publicadas após revisão editorial.

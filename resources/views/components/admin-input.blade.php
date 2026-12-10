@@ -1,2 +1,0 @@
-@props(['name', 'label', 'type' => 'text', 'hint' => null])
-<div class="field"><label for="{{ $name }}">{{ $label }}</label><input id="{{ $name }}" type="{{ $type }}" wire:model="{{ $name }}" {{ $attributes }} @error($name) aria-invalid="true" aria-describedby="{{ $name }}-error" @enderror>@if($hint)<small>{{ $hint }}</small>@endif @error($name)<span class="error" id="{{ $name }}-error">{{ $message }}</span>@enderror</div>

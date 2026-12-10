@@ -13,11 +13,9 @@ Em 09/12/2026, o usuário autorizou a utilização da tradução de António Per
 
 ## Arquivo e reprodução da importação
 
-O corpus fica em database/content/figueiredo-lucas.json, com origem por capítulo, data de obtenção e hash SHA-256 do HTML consultado. As contagens de versículos e sua sequência foram verificadas em todos os capítulos antes de gravar o arquivo.
+O corpus fica em `resources/content/figueiredo-lucas.json`, com origem por capítulo, data de obtenção e hash SHA-256 do HTML consultado. As contagens de versículos e sua sequência são verificadas em todos os capítulos por `App\Content\ContentRepository` antes de a página ser renderizada. O arquivo é versionado e não depende de banco de dados.
 
-`docker compose run --rm tools php artisan app:import-figueiredo` importa o arquivo local em transação, preenchendo apenas capítulos vazios. Textos já cadastrados são preservados. O seeder padrão também utiliza esse corpus, permitindo o deploy sem depender de consultas a sites externos.
-
-O script scripts/fetch-figueiredo.php é uma ferramenta editorial manual para reconstrução do corpus. O aplicativo não consulta a fonte externa durante a leitura. O texto permanece disponível localmente no banco e no arquivo versionável.
+O script `scripts/fetch-figueiredo.php` é uma ferramenta editorial manual para reconstrução do corpus. O aplicativo não consulta a fonte externa durante a leitura. O texto permanece disponível localmente no arquivo versionado.
 
 As fontes de transcrição seguem o padrão https://fidesviva.org/pt-BR/biblia/lucas/1 até /24. A fonte e a identificação da tradução aparecem em cada capítulo.
 

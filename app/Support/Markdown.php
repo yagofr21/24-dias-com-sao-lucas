@@ -10,7 +10,7 @@ final class Markdown
     {
         $html = Str::markdown($text, ['html_input' => 'strip', 'allow_unsafe_links' => false, 'max_nesting_level' => 20]);
 
-        // Imagens Markdown externas permitiriam rastreamento de leitores. Capas usam upload validado.
+        // Imagens Markdown externas permitiriam rastreamento de leitores.
         return preg_replace('/<img\b[^>]*>/i', '', $html) ?? '';
     }
 }

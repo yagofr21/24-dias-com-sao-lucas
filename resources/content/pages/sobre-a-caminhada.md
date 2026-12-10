@@ -2,7 +2,7 @@
 
 Durante 24 dias, somos convidados a percorrer o Evangelho segundo São Lucas, permitindo que a Palavra de Deus ilumine nossa história, transforme nosso coração e nos prepare para acolher Jesus Cristo.
 
-A caminhada começou em 1º de dezembro de 2026 e segue até a véspera do Natal, em 24 de dezembro. A cada dia, lemos um capítulo do Evangelho. As meditações cadastradas pelo administrador são disponibilizadas às 06h00, no horário de São Paulo.
+A caminhada começou em 1º de dezembro de 2026 e segue até a véspera do Natal, em 24 de dezembro. A cada dia, lemos um capítulo do Evangelho. As meditações são disponibilizadas às 06h00, no horário de São Paulo.
 
 ## Como participar
 
@@ -15,8 +15,8 @@ Se começar depois, acolha o ritmo possível: as meditações publicadas permane
 
 ## Um acervo de oração
 
-Este espaço pertence à caminhada de leitura e oração. Não há rede social, cobrança ou cadastro público. Os textos originais são inseridos pelo administrador; a ausência de uma meditação significa que ela ainda aguarda importação ou publicação.
+Este espaço pertence à caminhada de leitura e oração. Não há rede social, cobrança ou cadastro público. Os textos originais são publicados após revisão; a ausência de uma meditação significa que ela ainda aguarda revisão ou publicação.
 
-As referências bíblicas e doutrinais acompanham cada texto. O Evangelho integral é acessado em fonte externa indicada. Para preparar uma meditação, consulte a Sagrada Escritura e o [Catecismo da Igreja Católica](https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html).
+As referências bíblicas e doutrinais acompanham cada texto. O Evangelho integral está disponível em `/evangelho`. Para preparar uma meditação, consulte a Sagrada Escritura e o [Catecismo da Igreja Católica](https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html).
 
 Que a escuta da Palavra prepare em nós um lugar para acolher Jesus.

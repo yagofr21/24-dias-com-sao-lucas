@@ -1,20 +1,20 @@
 # Verificações da aplicação — 09/12/2026
 
-- PHP 8.5, Laravel 13 e Livewire 4 executados em Docker. Motor Docker recuperado sem excluir bancos ou volumes.
-- Suíte PHP após a importação de Figueiredo: 34 testes, 175 asserções, passando em SQLite e PostgreSQL isolado.
-- Suíte Chromium/Playwright anterior à importação: fluxos de leitura, preferências, administração, importação e telas 320/390/1440 px. Relatórios em work/browser-report; fixtures somente em lucas_browser.
-- axe-core executado nas páginas públicas e login; testes automatizados não representam certificação WCAG.
-- Build Vite, imagem Docker, Composer validate, Pint e auditorias de dependências executados. Auditorias consultadas sem avisos conhecidos.
-- Detector Impeccable executado em resources, sem achados (`[]`). Layout editorial e leitura móvel inspecionados em capturas reais.
-- Imagem de compartilhamento gerada em public/images/share.png; capturas em docs/previews.
-- Revisão independente do domínio GospelChapter, autorização e consultas públicas não encontrou bloqueadores no escopo examinado.
+- PHP 8.5, Laravel 13 e Blade executados em Docker. O projeto não usa banco de dados, Livewire, autenticação, painel, uploads ou seeders.
+- Suíte PHP da aplicação estática: **10 testes, 260 asserções**, passando sem banco de dados. Os testes cobrem rotas públicas, calendário, disponibilidade, corpus bíblico, sanitização de Markdown, metadados e ausência de `/admin`.
+- Suíte Chromium/Playwright: **5 testes, 37,6 s**, cobrindo jornada, filtros, leitura do Evangelho, preferências locais, cópia, impressão, armazenamento indisponível, skip link e telas 320/390/1440 px. Relatório em `work/browser-report`.
+- axe-core executado nas páginas públicas em 320, 390 e 1440 px; nenhuma violação WCAG 2.2 AA detectada nas varreduras automatizadas. Testes automatizados não representam certificação WCAG.
+- Build Vite, imagem Docker, Composer validate, Pint (32 arquivos) e auditorias de dependências executados. `composer audit` e `npm audit` sem avisos conhecidos.
+- Pint aprovado em 32 arquivos após a remoção do painel e da camada de banco.
+- Imagem de compartilhamento em `public/images/share.png`; capturas em `docs/previews`.
+- Revisão do fluxo público confirmou que dias em rascunho ou com data futura não aparecem em URLs diretas, listagem, navegação, sitemap ou metadados.
 
 ## Texto bíblico
 
-24 capítulos e 1.151 versículos obtidos da transcrição de Figueiredo identificada como domínio público. Foram conferidos número de capítulos, contagem e sequência de todos os versículos. O corpus é local, não exige API ou site externo para leitura. O importador valida tudo antes da transação e preserva conteúdo existente. Procedência: TEXTO-BIBLICO.md.
+24 capítulos e 1.151 versículos obtidos da transcrição de Figueiredo identificada como domínio público. Foram conferidos número de capítulos, contagem e sequência de todos os versículos. O corpus fica em `resources/content/figueiredo-lucas.json`; não exige banco, API ou site externo para leitura. `App\Content\ContentRepository` valida o arquivo antes de renderizar e falha explicitamente se houver capítulo ou versículo fora de ordem. Procedência: `docs/TEXTO-BIBLICO.md`.
 
-Após a importação no banco real local, Chromium abriu as 24 páginas com HTTP 200 e conferiu os 1.151 versículos em sequência no conteúdo renderizado. Tradução identificada, largura móvel sem overflow e cópia da leitura verificadas. Captura: docs/previews/figueiredo-lucas-1-mobile.png.
+O Chromium abriu os 24 capítulos com HTTP 200 e conferiu os 1.151 versículos em sequência no conteúdo renderizado. Tradução identificada, largura móvel sem overflow e cópia da leitura verificadas. Captura: `docs/previews/evangelho-mobile.png`.
 
 ## Limitações reais
 
-A edição Pastoral da PAULUS ainda depende de autorização; o texto disponível é Figueiredo, claramente identificado. As meditações originais não foram fornecidas e permanecem rascunhos. Não houve deploy externo no Laravel Cloud, teste com bucket real do usuário ou prévia WhatsApp em domínio público. Não há credencial administrativa fixa; a criação real é interativa.
+A edição Pastoral da PAULUS ainda depende de autorização; o texto disponível é Figueiredo, claramente identificado. As meditações originais não foram fornecidas e permanecem como rascunhos; nenhum texto foi inventado. Publicar uma meditação exige editar `resources/content/readings.php` e fazer novo deploy. Não houve deploy externo no Laravel Cloud nem prévia WhatsApp em domínio público. As capturas são de ambiente local e não substituem teste em produção.

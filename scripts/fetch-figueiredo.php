@@ -59,5 +59,5 @@ $data = [
     'retrieved_at' => gmdate('c'),
     'chapters' => $chapters,
 ];
-file_put_contents(__DIR__.'/../database/content/figueiredo-lucas.json', json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR)."\n");
+file_put_contents(__DIR__.'/../resources/content/figueiredo-lucas.json', json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR)."\n");
 echo '24 capítulos; '.array_sum($expected)." versículos validados.\n";

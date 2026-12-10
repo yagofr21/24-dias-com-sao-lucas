@@ -140,32 +140,8 @@ cite { font-style:normal; font-family:'Source Sans 3',sans-serif; font-size:.9re
 .reading-cover { margin:24px 0; }
 body.focus-reading .site-header,body.focus-reading .site-footer,body.focus-reading .reading-breadcrumb { display:none; }
 body.focus-reading .meditation { padding-top:40px; }
-.admin-header { display:flex; flex-wrap:wrap; align-items:center; gap:24px; padding-block:24px; border-bottom:1px solid var(--line); }
-.admin-header nav { display:flex; flex-wrap:wrap; gap:20px; align-items:center; margin-left:auto; }
-.admin-main { padding-block:40px 80px; }
-.admin-main h1 { font-size:2.2rem; color:var(--wine); margin:0 0 28px; }
-.admin-main h2 { font-size:1.5rem; }
-.login-form { max-width:440px; margin:24px auto; }
-.field { display:flex; flex-direction:column; gap:6px; margin-bottom:18px; min-width:0; }
-.field label { font-weight:600; }
-.field input,.field select,.field textarea { width:100%; padding:10px 12px; background:var(--surface); border:1px solid #b5aa98; border-radius:3px; min-height:46px; color:var(--ink); }
-.field textarea { line-height:1.6; resize:vertical; }
-.field small { color:var(--muted); }
-.error { color:#8b2334; font-size:.9rem; }
-.error-summary { border:1px solid #8b2334; padding:16px; margin-block:16px; color:#8b2334; }
-.error-summary ul { padding-left:24px; list-style:disc; }
-.notice { border:1px solid var(--olive); padding:14px 18px; color:var(--olive); margin-bottom:24px; }
-.form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; }
-.editor-columns { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; }
-.preview { background:var(--surface); border:1px solid var(--line); padding:24px; min-width:0; }
-.preview .prose { font-family:'Source Serif 4',serif; }
-.admin-actions { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0; align-items:center; }
-.admin-stats { display:flex; flex-wrap:wrap; gap:24px 40px; border-block:1px solid var(--line); padding-block:24px; margin-block:24px; }
-.admin-stats dt { color:var(--muted); }.admin-stats dd { font-size:1.6rem; margin:4px 0 0; }
-.admin-list { list-style:none; padding:0; }.admin-list li { display:flex; justify-content:space-between; gap:24px; padding:18px 0; border-bottom:1px solid var(--line); }
-.admin-list small { display:block; color:var(--muted); }
-@media(max-width:1000px) { .hero { gap:40px; }.desktop-nav { gap:20px; }.hero .actions { align-items:start; flex-direction:column; gap:10px; }.day-strip { grid-template-columns:repeat(12,1fr); }.editor-columns { grid-template-columns:1fr; } }
-@media(max-width:760px) { .shell { width:calc(100% - 40px); }.site-header { min-height:96px; }.desktop-nav { display:none; }.mobile-nav { display:block; }.hero { grid-template-columns:1fr; gap:32px; padding-block:40px; }.hero h1 { font-size:clamp(2.65rem,10vw,3.6rem); max-width:12ch; }.hero-intro { font-size:1rem; }.hero-art { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:end; }.hero-art img { max-height:330px; }.hero-art figcaption { padding-bottom:8px; font-size:.8rem; }.hero-subtitle { font-size:1.3rem; }.section-heading { flex-direction:column; gap:12px; }.today-section { padding-block:32px; }.today-reading { grid-template-columns:56px 1fr; gap:16px; }.chapter-number { font-size:2.7rem; }.today-reading h3 { font-size:1.25rem; }.journey-section { padding-block:40px; }.invitation { grid-template-columns:1fr; gap:24px; padding-block:48px; }.site-footer { grid-template-columns:1fr; gap:20px; padding-block:32px; }.reading-list li { grid-template-columns:44px 1fr; gap:10px 16px; }.list-day { font-size:1.7rem; }.availability { grid-column:2; text-align:left; }.page-intro { padding-block:40px 24px; }.reader { width:calc(100% - 40px); font-size:19px; }.reader h1 { font-size:2rem; }.editorial-page { padding-block:40px; }.prose h2 { font-size:1.4em; }.reading-pagination { flex-direction:column; }.reading-pagination a { max-width:100%; }.admin-main h1 { font-size:1.8rem; }.form-grid { grid-template-columns:1fr; }.admin-header nav { margin-left:0; gap:16px; }.preview { padding:16px; }.admin-list li { flex-wrap:wrap; gap:8px; } }
+@media(max-width:1000px) { .hero { gap:40px; }.desktop-nav { gap:20px; }.hero .actions { align-items:start; flex-direction:column; gap:10px; }.day-strip { grid-template-columns:repeat(12,1fr); } }
+@media(max-width:760px) { .shell { width:calc(100% - 40px); }.site-header { min-height:96px; }.desktop-nav { display:none; }.mobile-nav { display:block; }.hero { grid-template-columns:1fr; gap:32px; padding-block:40px; }.hero h1 { font-size:clamp(2.65rem,10vw,3.6rem); max-width:12ch; }.hero-intro { font-size:1rem; }.hero-art { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:end; }.hero-art img { max-height:330px; }.hero-art figcaption { padding-bottom:8px; font-size:.8rem; }.hero-subtitle { font-size:1.3rem; }.section-heading { flex-direction:column; gap:12px; }.today-section { padding-block:32px; }.today-reading { grid-template-columns:56px 1fr; gap:16px; }.chapter-number { font-size:2.7rem; }.today-reading h3 { font-size:1.25rem; }.journey-section { padding-block:40px; }.invitation { grid-template-columns:1fr; gap:24px; padding-block:48px; }.site-footer { grid-template-columns:1fr; gap:20px; padding-block:32px; }.reading-list li { grid-template-columns:44px 1fr; gap:10px 16px; }.list-day { font-size:1.7rem; }.availability { grid-column:2; text-align:left; }.page-intro { padding-block:40px 24px; }.reader { width:calc(100% - 40px); font-size:19px; }.reader h1 { font-size:2rem; }.editorial-page { padding-block:40px; }.prose h2 { font-size:1.4em; }.reading-pagination { flex-direction:column; }.reading-pagination a { max-width:100%; }}
 @media(max-width:380px) { .shell,.reader { width:calc(100% - 32px); }.hero h1 { font-size:2.5rem; }.day-strip { grid-template-columns:repeat(8,1fr); }.hero-art { grid-template-columns:1.1fr 1fr; gap:16px; }.filters button { font-size:16px; padding:10px 12px; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
 @media print { html { background:white; color:black; font-size:12pt; }.site-header,.site-footer,.skip-link,.reading-breadcrumb,.reading-tools,.reading-end,.reading-pagination { display:none !important; }.reader { width:100%; max-width:none; font-size:12pt; padding:0; }.prose h2,.prose h3 { break-after:avoid; }.prose p { orphans:3; widows:3; }.reader h1 { font-size:24pt; color:black; }a { color:black; }.bible-invitation a::after { content:' (' attr(href) ')'; font-size:9pt; overflow-wrap:anywhere; }.bible-invitation { font-size:11pt; }.reading-cover { max-width:50%; } }

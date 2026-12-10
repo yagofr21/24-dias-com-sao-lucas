@@ -1,22 +1,20 @@
 <?php
 
-namespace App\Models;
+namespace App\Content;
 
 use App\Support\Markdown;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Carbon\CarbonImmutable;
 
-class GospelChapter extends Model
+final class GospelChapter
 {
-    use HasFactory;
-
-    protected $fillable = [
-        'chapter_number',
-        'reference',
-        'translation_name',
-        'translation_reference',
-        'content',
-    ];
+    public function __construct(
+        public readonly int $chapter_number,
+        public readonly string $reference,
+        public readonly ?string $translation_name,
+        public readonly ?string $translation_reference,
+        public readonly ?string $content,
+        public readonly CarbonImmutable $updated_at,
+    ) {}
 
     public function hasAuthorizedText(): bool
     {

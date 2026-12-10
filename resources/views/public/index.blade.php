@@ -5,7 +5,7 @@
         <p class="small-note">Publicações às 6h, no horário de São Paulo. O progresso de leitura fica somente neste dispositivo.</p>
         <ol class="reading-list">
             @foreach($days as $day)
-                @php($released = $available->get($day->id))
+                @php($released = $available[$day->day_number] ?? null)
                 @php($future = $day->reading_date->toDateString() > now('America/Sao_Paulo')->toDateString())
                 <li data-reading-day="{{ $day->day_number }}" data-available="{{ $released ? 'true' : 'false' }}" data-upcoming="{{ $future ? 'true' : 'false' }}">
                     <span class="list-day">{{ str_pad($day->day_number, 2, '0', STR_PAD_LEFT) }}</span><div class="list-content"><p class="meta">{{ $day->reading_date->format('d/m/Y') }} · Lucas {{ $day->chapter_number }}</p><h2>@if($released)<a href="{{ route('readings.show', $released->slug) }}">{{ $released->title }}</a>@else <a href="{{ route('gospel.show', $day->chapter_number) }}">Lucas {{ $day->chapter_number }}</a> @endif</h2><a class="text-link" href="{{ route('gospel.show', $day->chapter_number) }}">Ler o capítulo do Evangelho →</a>@if($released)<p>{{ $released->excerpt }}</p>@endif</div><span class="availability">{{ $released ? $released->readingMinutes().' min de leitura' : ($future ? 'Em breve · 6h' : 'Aguarda publicação') }}<span class="completed-label" hidden>Leitura concluída</span></span>

@@ -2,82 +2,117 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\GospelChapter;
-use App\Models\Page;
-use App\Models\ReadingDay;
+use App\Content\ContentRepository;
+use App\Content\ReadingDay;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class PublicController extends Controller
 {
+    public function __construct(private readonly ContentRepository $content) {}
+
     public function home(): View
     {
         $today = now('America/Sao_Paulo')->toDateString();
-        $elapsed = CarbonImmutable::parse('2026-12-01', 'America/Sao_Paulo')->diffInDays(now('America/Sao_Paulo')->startOfDay(), false);
+        $elapsed = CarbonImmutable::parse('2026-12-01', 'America/Sao_Paulo')
+            ->diffInDays(now('America/Sao_Paulo')->startOfDay(), false);
+        $todayReading = null;
+
+        foreach ($this->content->publicReadings() as $reading) {
+            if ($reading->reading_date->toDateString() === $today) {
+                $todayReading = $reading;
+                break;
+            }
+        }
 
         return view('public.home', [
-            'today' => ReadingDay::publiclyAvailable()->whereDate('reading_date', $today)->first(),
+            'today' => $todayReading,
             'progress' => min(24, max(0, (int) $elapsed + 1)),
-            'days' => ReadingDay::orderBy('day_number')->get(['day_number', 'reading_date']),
-            'site' => Page::where('slug', 'inicio')->first(),
+            'days' => $this->content->readings(),
+            'site' => $this->content->page('inicio'),
         ]);
     }
 
     public function index(): View
     {
+        $available = [];
+
+        foreach ($this->content->publicReadings() as $reading) {
+            $available[$reading->day_number] = $reading;
+        }
+
         return view('public.index', [
-            'days' => ReadingDay::orderBy('day_number')->get(['id', 'day_number', 'chapter_number', 'reading_date']),
-            'available' => ReadingDay::publiclyAvailable()->get()->keyBy('id'),
+            'days' => $this->content->readings(),
+            'available' => $available,
         ]);
     }
 
     public function show(string $slug): View
     {
-        $reading = ReadingDay::publiclyAvailable()->where('slug', $slug)->firstOrFail();
-        $gospel = GospelChapter::where('chapter_number', $reading->chapter_number)->first();
+        $reading = $this->content->reading($slug);
+        abort_unless($reading instanceof ReadingDay, 404);
+
+        $public = $this->content->publicReadings();
 
         return view('public.show', [
             'reading' => $reading,
-            'gospel' => $gospel,
-            'previous' => ReadingDay::publiclyAvailable()->where('day_number', '<', $reading->day_number)->orderByDesc('day_number')->first(),
-            'next' => ReadingDay::publiclyAvailable()->where('day_number', '>', $reading->day_number)->orderBy('day_number')->first(),
+            'gospel' => $this->content->gospel($reading->chapter_number),
+            'previous' => $this->neighbour($public, $reading, -1),
+            'next' => $this->neighbour($public, $reading, 1),
         ]);
     }
 
     public function gospelIndex(): View
     {
         return view('public.gospel-index', [
-            'chapters' => GospelChapter::orderBy('chapter_number')->get(),
-            'page' => Page::where('slug', 'o-evangelho')->first(),
+            'chapters' => $this->content->gospelChapters(),
+            'page' => $this->content->page('o-evangelho'),
         ]);
     }
 
     public function gospelShow(int $chapter): View
     {
         abort_unless($chapter >= 1 && $chapter <= 24, 404);
-        $gospel = GospelChapter::where('chapter_number', $chapter)->firstOrFail();
+        $gospel = $this->content->gospel($chapter);
+        abort_unless($gospel !== null, 404);
 
         return view('public.gospel-show', [
             'gospel' => $gospel,
-            'previous' => GospelChapter::where('chapter_number', $chapter - 1)->first(),
-            'next' => GospelChapter::where('chapter_number', $chapter + 1)->first(),
-            'meditation' => ReadingDay::publiclyAvailable()->where('chapter_number', $chapter)->first(),
+            'previous' => $chapter > 1 ? $this->content->gospel($chapter - 1) : null,
+            'next' => $chapter < 24 ? $this->content->gospel($chapter + 1) : null,
+            'meditation' => $this->content->readingForChapter($chapter),
         ]);
     }
 
     public function page(string $slug): View
     {
-        abort_unless(in_array($slug, ['o-evangelho', 'sobre-a-caminhada']), 404);
+        abort_unless(in_array($slug, ['o-evangelho', 'sobre-a-caminhada'], true), 404);
+        $page = $this->content->page($slug);
+        abort_unless($page !== null, 404);
 
-        return view('public.page', ['page' => Page::where('slug', $slug)->firstOrFail()]);
+        return view('public.page', ['page' => $page]);
     }
 
     public function sitemap(): Response
     {
         return response()->view('public.sitemap', [
-            'readings' => ReadingDay::publiclyAvailable()->orderBy('day_number')->get(['slug', 'updated_at']),
-            'gospels' => GospelChapter::orderBy('chapter_number')->get(['chapter_number', 'updated_at']),
+            'readings' => $this->content->publicReadings(),
+            'gospels' => $this->content->gospelChapters(),
         ])->header('Content-Type', 'application/xml; charset=UTF-8');
+    }
+
+    /**
+     * @param  array<int, ReadingDay>  $readings
+     */
+    private function neighbour(array $readings, ReadingDay $current, int $direction): ?ReadingDay
+    {
+        $index = array_search($current, $readings, true);
+
+        if ($index === false) {
+            return null;
+        }
+
+        return $readings[$index + $direction] ?? null;
     }
 }
