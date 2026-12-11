@@ -101,6 +101,15 @@ $published = [
         'published_at' => '2026-12-10T09:00:00+00:00',
         'updated_at' => '2026-12-10T11:18:12+00:00',
     ],
+    11 => [
+        'title' => 'Será que sabemos verdadeiramente rezar ou apenas aprendemos a repetir orações?',
+        'excerpt' => 'Jesus nos ensina a rezar com confiança filial, perseverança e coerência, permitindo que a oração transforme nossos desejos e nossa maneira de viver.',
+        'central_verse' => 'Senhor, ensina-nos a orar.',
+        'central_verse_reference' => 'Lucas 11,1',
+        'status' => 'published',
+        'published_at' => '2026-12-11T09:00:00+00:00',
+        'updated_at' => '2026-12-11T09:56:43+00:00',
+    ],
 ];
 
 return array_map(function (int $day) use ($published): array {
