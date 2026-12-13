@@ -110,6 +110,24 @@ $published = [
         'published_at' => '2026-12-11T09:00:00+00:00',
         'updated_at' => '2026-12-11T09:56:43+00:00',
     ],
+    12 => [
+        'title' => 'Estamos construindo uma vida para a eternidade ou apenas acumulando coisas que um dia teremos de deixar?',
+        'excerpt' => 'Jesus nos convida ao desprendimento, à confiança na Providência e à vigilância, reconhecendo em Deus o tesouro que permanece.',
+        'central_verse' => 'Porque onde está o vosso tesouro, aí estará também o vosso coração.',
+        'central_verse_reference' => 'Lucas 12,34',
+        'status' => 'published',
+        'published_at' => '2026-12-12T09:00:00+00:00',
+        'updated_at' => '2026-12-13T21:48:25+00:00',
+    ],
+    13 => [
+        'title' => 'Estamos produzindo os frutos que Deus espera de nós ou apenas ocupando espaço na sua vinha?',
+        'excerpt' => 'A paciência de Deus nos oferece tempo para a conversão: acolher sua graça, atravessar a porta estreita e produzir frutos de caridade.',
+        'central_verse' => 'Porfiai a entrar pela porta estreita; porque vos digo que muitos procurarão entrar e não poderão.',
+        'central_verse_reference' => 'Lucas 13,24',
+        'status' => 'published',
+        'published_at' => '2026-12-13T09:00:00+00:00',
+        'updated_at' => '2026-12-13T21:48:25+00:00',
+    ],
 ];
 
 return array_map(function (int $day) use ($published): array {
