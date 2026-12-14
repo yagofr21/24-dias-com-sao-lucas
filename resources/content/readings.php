@@ -128,6 +128,15 @@ $published = [
         'published_at' => '2026-12-13T09:00:00+00:00',
         'updated_at' => '2026-12-13T21:48:25+00:00',
     ],
+    14 => [
+        'title' => 'Desejamos verdadeiramente seguir Jesus ou estamos dispostos a segui-lo somente enquanto isso não nos custa nada?',
+        'excerpt' => 'Jesus nos chama à humildade, ao amor gratuito e ao desprendimento, para responder ao seu convite e segui-lo também nas renúncias.',
+        'central_verse' => 'Assim, pois, qualquer de vós que não renuncia a tudo o que possui não pode ser meu discípulo.',
+        'central_verse_reference' => 'Lucas 14,33 — Tradução de sentido',
+        'status' => 'published',
+        'published_at' => '2026-12-14T09:00:00+00:00',
+        'updated_at' => '2026-12-14T11:59:27+00:00',
+    ],
 ];
 
 return array_map(function (int $day) use ($published): array {
