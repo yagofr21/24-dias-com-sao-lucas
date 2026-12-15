@@ -137,6 +137,15 @@ $published = [
         'published_at' => '2026-12-14T09:00:00+00:00',
         'updated_at' => '2026-12-14T11:59:27+00:00',
     ],
+    15 => [
+        'title' => 'Será que compreendemos verdadeiramente a alegria de Deus quando um pecador retorna para casa?',
+        'excerpt' => 'A ovelha perdida, a dracma e os dois filhos revelam a misericórdia do Pai e nos convidam à conversão, à reconciliação e à alegria pelo retorno dos irmãos.',
+        'central_verse' => 'Levantar-me-ei e irei buscar a meu pai, e dir-lhe-ei: Pai, pequei contra o céu e diante de ti;',
+        'central_verse_reference' => 'Lucas 15,18',
+        'status' => 'published',
+        'published_at' => '2026-12-15T09:00:00+00:00',
+        'updated_at' => '2026-12-15T12:05:31+00:00',
+    ],
 ];
 
 return array_map(function (int $day) use ($published): array {
