@@ -146,6 +146,24 @@ $published = [
         'published_at' => '2026-12-15T09:00:00+00:00',
         'updated_at' => '2026-12-15T12:05:31+00:00',
     ],
+    16 => [
+        'title' => 'Estamos utilizando os bens que Deus nos confiou para alcançar aquilo que permanece eternamente?',
+        'excerpt' => 'Jesus nos convida a ser fiéis nas pequenas coisas e a reconhecer quem precisa de ajuda à nossa porta, como Lázaro.',
+        'central_verse' => 'O que é fiel no menos, também é fiel no mais; e o que é injusto no pouco, também é injusto no muito.',
+        'central_verse_reference' => 'Lucas 16,10',
+        'status' => 'published',
+        'published_at' => '2026-12-16T09:00:00+00:00',
+        'updated_at' => '2026-12-17T10:38:08+00:00',
+    ],
+    17 => [
+        'title' => 'Procuramos Deus com a mesma intensidade para agradecer com que o procuramos para pedir?',
+        'excerpt' => 'Dos dez leprosos curados, um voltou para agradecer. Seu gesto nos convida a procurar Jesus também depois de recebermos o que pedimos.',
+        'central_verse' => 'E disse para ele: Levanta-te, vai; que a tua fé te salvou.',
+        'central_verse_reference' => 'Lucas 17,19',
+        'status' => 'published',
+        'published_at' => '2026-12-17T09:00:00+00:00',
+        'updated_at' => '2026-12-17T10:38:08+00:00',
+    ],
 ];
 
 return array_map(function (int $day) use ($published): array {
