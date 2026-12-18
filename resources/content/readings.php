@@ -164,6 +164,15 @@ $published = [
         'published_at' => '2026-12-17T09:00:00+00:00',
         'updated_at' => '2026-12-17T10:38:08+00:00',
     ],
+    18 => [
+        'title' => 'Continuamos confiando em Deus quando nossas orações parecem não receber resposta?',
+        'excerpt' => 'A viúva perseverante e o cego de Jericó nos convidam a insistir na oração e a escutar quem pede ajuda à beira do caminho.',
+        'central_verse' => 'Digo-vos que ele os vingará bem depressa. Mas quando vier o Filho do Homem, julgais vós que achará ele alguma fé na terra?',
+        'central_verse_reference' => 'Lucas 18,8',
+        'status' => 'published',
+        'published_at' => '2026-12-18T09:00:00+00:00',
+        'updated_at' => '2026-12-18T10:11:31+00:00',
+    ],
 ];
 
 return array_map(function (int $day) use ($published): array {
